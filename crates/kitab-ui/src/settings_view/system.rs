@@ -118,7 +118,7 @@ pub(super) fn button(
         .cursor_pointer()
         .hover(|b| b.bg(st.raised_hover()))
         .on_click(move |_, window, cx| on_click(window, cx))
-        .child(label.to_string())
+        .child(crate::i18n::tr_any(label).to_string())
         .into_any_element()
 }
 
@@ -719,10 +719,14 @@ pub(super) fn signing(ws: &WeakEntity<Workspace>, info: &SystemInfo, st: &Style)
 }
 
 pub(super) fn advanced(ws: &WeakEntity<Workspace>, info: &SystemInfo, st: &Style) -> AnyElement {
-    let size = info
-        .db_size
-        .map(|b| format!(" It takes {} now.", crate::reader::human_size(b)))
-        .unwrap_or_default();
+    let db_body = match info.db_size {
+        Some(b) => crate::i18n::trf(
+            "Compacts the file that holds your library, marks and bookmarks. It takes {size} now.",
+            &[("size", &crate::reader::human_size(b))],
+        ),
+        None => crate::i18n::tr("Compacts the file that holds your library, marks and bookmarks.")
+            .to_string(),
+    };
     let clear_control = if info.confirm_clear {
         div()
             .flex()
@@ -781,7 +785,7 @@ pub(super) fn advanced(ws: &WeakEntity<Workspace>, info: &SystemInfo, st: &Style
     };
     let folder = kitab_os::data_dir()
         .map(|d| d.display().to_string())
-        .unwrap_or_else(|| "Not available".into());
+        .unwrap_or_else(|| crate::i18n::tr("Not available").into());
     div()
         .flex()
         .flex_col()
@@ -823,9 +827,13 @@ pub(super) fn advanced(ws: &WeakEntity<Workspace>, info: &SystemInfo, st: &Style
                 Some("refresh"),
                 "Restore default settings",
                 if info.confirm_reset {
-                    "Put every setting back the way Kitab comes? Your library, marks, bookmarks and open tabs stay."
+                    crate::i18n::tr(
+                        "Put every setting back the way Kitab comes? Your library, marks, bookmarks and open tabs stay.",
+                    )
                 } else {
-                    "Theme, layout, reading and every other setting go back to how Kitab comes. Your library, marks and bookmarks stay."
+                    crate::i18n::tr(
+                        "Theme, layout, reading and every other setting go back to how Kitab comes. Your library, marks and bookmarks stay.",
+                    )
                 },
                 reset_control,
                 st,
@@ -839,9 +847,13 @@ pub(super) fn advanced(ws: &WeakEntity<Workspace>, info: &SystemInfo, st: &Style
                 Some("history"),
                 "Clear reading history",
                 if info.confirm_clear {
-                    "Forget Recent files, reading positions and closed tabs? This can't be undone."
+                    crate::i18n::tr(
+                        "Forget Recent files, reading positions and closed tabs? This can't be undone.",
+                    )
                 } else {
-                    "Forgets Recent files, reading positions and closed tabs. Your marks, bookmarks and open tabs stay."
+                    crate::i18n::tr(
+                        "Forgets Recent files, reading positions and closed tabs. Your marks, bookmarks and open tabs stay.",
+                    )
                 },
                 clear_control,
                 st,
@@ -857,7 +869,7 @@ pub(super) fn advanced(ws: &WeakEntity<Workspace>, info: &SystemInfo, st: &Style
                 icon_row(
                     Some("database"),
                     "Optimize the database",
-                    &format!("Compacts the file that holds your library, marks and bookmarks.{size}"),
+                    &db_body,
                     button("db-optimize", "Optimize", false, st, act(ws, |ws, cx| ws.optimize_db(cx))),
                     st,
                 ),
@@ -950,7 +962,11 @@ fn backup_group(ws: &WeakEntity<Workspace>, info: &SystemInfo, st: &Style) -> An
                 "Your settings, shortcuts, library, collections, reading places, bookmarks, notes and trusted certificates, in one file. Your documents themselves aren't in it.",
                 button(
                     "backup-make",
-                    if busy { "Working…" } else { "Back up…" },
+                    if busy {
+                        crate::i18n::tr("Working…")
+                    } else {
+                        crate::i18n::tr("Back up…")
+                    },
                     false,
                     st,
                     act(ws, |ws, cx| ws.back_up(cx)),

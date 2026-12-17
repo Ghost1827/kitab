@@ -81,6 +81,38 @@ def texts() -> list[str]:
         add(m.group(1))
         if m.group(2) is not None:
             add(m.group(2))
+    # Settings rows and buttons: their literal titles, bodies and labels are shown through tr_any.
+    every_no_tests = settings.split("#[cfg(test)]\nmod tests")[0] + "".join(
+        p.read_text(encoding="utf-8").split("#[cfg(test)]\nmod tests")[0]
+        for p in sorted((UI / "settings_view").glob("*.rs"))
+    )
+    for m in re.finditer(r"\bwell_row\(\s*" + lit + r"\s*,\s*" + lit, every_no_tests):
+        if m.group(1):
+            add(m.group(1))
+        if m.group(2):
+            add(m.group(2))
+    for m in re.finditer(
+        r"\bicon_row\(\s*(?:Some\(" + lit + r"\)|None)\s*,\s*" + lit + r"\s*,(?:\s*" + lit + r")?",
+        every_no_tests,
+    ):
+        if m.group(2):
+            add(m.group(2))
+        if m.group(3):
+            add(m.group(3))
+    for m in re.finditer(
+        r"\bbutton\(\s*(?:" + lit + r"|[A-Za-z0-9_\[\]\.% ]+)\s*,\s*" + lit,
+        every_no_tests,
+    ):
+        if m.group(2):
+            add(m.group(2))
+    for m in re.finditer(
+        r"\bchoice_card\([^;]*?" + lit + r"\.into\(\)\s*,\s*(?:Some\(\s*" + lit + r"\s*\)|None)",
+        every_no_tests,
+    ):
+        if m.group(1):
+            add(m.group(1))
+        if m.group(2):
+            add(m.group(2))
     english = settings[settings.index("fn english(self)") :]
     english = english[: english.index("\n    }")]
     for m in re.finditer(r"=> " + lit, english):

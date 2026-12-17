@@ -5473,8 +5473,9 @@ impl Workspace {
     /// An empty search field for Settings. Typing lists the matches; Enter
     /// opens the first; Esc clears it, or closes Settings when it's empty.
     fn new_settings_search(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let field =
-            cx.new(|cx| crate::text_field::TextField::new("", false, "Search settings", cx));
+        let field = cx.new(|cx| {
+            crate::text_field::TextField::new("", false, crate::i18n::tr("Search settings"), cx)
+        });
         let sub = cx.subscribe_in(
             &field,
             window,

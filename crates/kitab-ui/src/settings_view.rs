@@ -248,7 +248,7 @@ pub fn panel(
                     .text_size(px(15.0))
                     .font_weight(FontWeight::SEMIBOLD)
                     .text_color(st.c(|c| c.text))
-                    .child("Settings"),
+                    .child(crate::i18n::tr("Settings")),
             )
             // Search: type to list the matching settings.
             .children(search.map(|field| {
@@ -2051,7 +2051,7 @@ fn choice_card(
                 .px(px(2.0))
                 .text_size(st.px(|m| m.ui_text))
                 .text_color(st.c(|c| c.text))
-                .child(div().flex_1().child(label))
+                .child(div().flex_1().child(crate::i18n::tr_any(label.as_ref()).to_string()))
                 .when(selected, |d| {
                     d.child(
                         svg()
@@ -2067,7 +2067,7 @@ fn choice_card(
                 .px(px(2.0))
                 .text_size(px(11.5))
                 .text_color(st.c(|c| c.faint))
-                .child(h.to_string())
+                .child(crate::i18n::tr_any(h).to_string())
         }))
         .into_any_element()
 }
@@ -2141,14 +2141,16 @@ fn icon_row(
                     div()
                         .text_size(st.px(|m| m.ui_text))
                         .text_color(st.c(|c| c.text))
-                        .child(title.to_string()),
+                        .child(crate::i18n::tr_any(title).to_string()),
                 )
                 .when(!body.is_empty(), |d| {
                     d.child(
                         div()
                             .text_size(px(12.0))
                             .text_color(st.c(|c| c.muted))
-                            .child(crate::shortcuts::for_os(body).into_owned()),
+                            .child(
+                                crate::shortcuts::for_os(crate::i18n::tr_any(body)).into_owned(),
+                            ),
                     )
                 }),
         )
@@ -2216,7 +2218,7 @@ fn segmented_row(choices: Vec<(SharedString, bool, Click)>, fill: bool, st: &Sty
                     .hover(|d| d.text_color(st.c(|c| c.text)))
             })
             .on_click(move |_, window, cx| click(window, cx))
-            .child(label),
+            .child(crate::i18n::tr_any(label.as_ref()).to_string()),
         );
     }
     row.into_any_element()

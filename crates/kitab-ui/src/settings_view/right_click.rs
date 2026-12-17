@@ -75,7 +75,7 @@ pub(super) fn section(ws: &WeakEntity<Workspace>, st: &Style) -> AnyElement {
             st.c(|c| c.text)
         })
         .hover(|d| d.bg(st.raised_hover()))
-        .child("Turn all back on")
+        .child(crate::i18n::tr("Turn all back on"))
         .on_click({
             let f = change(ws, |s: &mut Style| {
                 std::sync::Arc::make_mut(&mut s.page_menu_hidden).clear()
@@ -84,7 +84,9 @@ pub(super) fn section(ws: &WeakEntity<Workspace>, st: &Style) -> AnyElement {
         });
     // The section's own title says what it is: the note and the controls
     // lead, with no heading of their own.
-    let note = "Pick what shows when you right-click a page or the text of a file. Everything is on to start with. Look up has its own setting under Reading.";
+    let note = crate::i18n::tr(
+        "Pick what shows when you right-click a page or the text of a file. Everything is on to start with. Look up has its own setting under Reading.",
+    );
     let mut col = div().flex().flex_col().gap(px(22.0)).child(
         div()
             .flex()
@@ -94,7 +96,7 @@ pub(super) fn section(ws: &WeakEntity<Workspace>, st: &Style) -> AnyElement {
                 div()
                     .text_size(px(12.0))
                     .text_color(st.c(|c| c.muted))
-                    .child(crate::i18n::tr_any(note).to_string()),
+                    .child(note),
             )
             .child(div().id("menu-only").flex().child(filter))
             .child(
@@ -108,9 +110,9 @@ pub(super) fn section(ws: &WeakEntity<Workspace>, st: &Style) -> AnyElement {
                             .text_size(px(12.0))
                             .text_color(st.c(|c| c.muted))
                             .child(match off {
-                                0 => "Everything shows".to_string(),
-                                1 => "1 item hidden".to_string(),
-                                n => format!("{n} items hidden"),
+                                0 => crate::i18n::tr("Everything shows").to_string(),
+                                1 => crate::i18n::tr("1 item hidden").to_string(),
+                                n => crate::i18n::trf("{n} items hidden", &[("n", &n.to_string())]),
                             }),
                     )
                     .child(reset),
