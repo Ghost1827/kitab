@@ -1588,9 +1588,12 @@ fn minimal_rows(ws: &WeakEntity<Workspace>, st: &Style) -> AnyElement {
         .flex()
         .flex_col()
         .gap(px(8.0))
-        .child(row("min-tabs", crate::i18n::tr("Hide the tabs"), h.tabs, |s| {
-            s.minimal_hides.tabs = !s.minimal_hides.tabs
-        }))
+        .child(row(
+            "min-tabs",
+            crate::i18n::tr("Hide the tabs"),
+            h.tabs,
+            |s| s.minimal_hides.tabs = !s.minimal_hides.tabs,
+        ))
         .child(row(
             "min-sidebar",
             crate::i18n::tr("Hide the sidebar"),
@@ -1783,7 +1786,7 @@ fn code_font_row(ws: &WeakEntity<Workspace>, st: &Style) -> AnyElement {
 /// The font text and data files are edited in: the code font until chosen.
 fn text_font_row(ws: &WeakEntity<Workspace>, st: &Style) -> AnyElement {
     let name = if st.text_font.trim().is_empty() {
-        crate::i18n::trf("Same as code ({font})", &[("font", st.code_font())])
+        crate::i18n::trf("Same as code ({font})", &[("font", &st.code_font())])
     } else {
         st.text_font.clone()
     };
@@ -2680,7 +2683,10 @@ fn book_rows(ws: &WeakEntity<Workspace>, st: &Style) -> AnyElement {
         (crate::i18n::tr("None"), 0u16),
         (crate::i18n::tr("Hairline"), 4),
         (crate::i18n::tr("Small"), 10),
-        (crate::i18n::tr("Normal"), crate::settings::BOOK_EDGE_DEFAULT),
+        (
+            crate::i18n::tr("Normal"),
+            crate::settings::BOOK_EDGE_DEFAULT,
+        ),
     ]
     .into_iter()
     .map(|(label, v)| {

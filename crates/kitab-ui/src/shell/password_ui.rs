@@ -223,11 +223,11 @@ impl Workspace {
         let about = match s.mode {
             Mode::Set => crate::i18n::trf(
                 "Kitab saves a copy of {title} that asks for this password to open. The original file stays as it is. Keep the password somewhere safe: nobody can recover it.",
-                &[("title", title)],
+                &[("title", &title)],
             ),
             Mode::Remove => crate::i18n::trf(
                 "Kitab saves a copy of {title} that anyone can open. The original keeps its password.",
-                &[("title", title)],
+                &[("title", &title)],
             ),
         };
         let field = |f: &Entity<TextField>, bad: bool| {

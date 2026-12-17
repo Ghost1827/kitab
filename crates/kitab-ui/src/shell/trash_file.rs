@@ -213,15 +213,18 @@ impl Workspace {
                         None,
                         cx,
                     ),
-                    Err(e) => ws.toast(
-                        crate::i18n::trf(
-                            "Couldn't move {name} to the {trash}: {error}.",
-                            &[("name", &name(&path)), ("trash", trash), ("error", &e)],
-                        ),
-                        true,
-                        None,
-                        cx,
-                    ),
+                    Err(e) => {
+                        let err = e.to_string();
+                        ws.toast(
+                            crate::i18n::trf(
+                                "Couldn't move {name} to the {trash}: {error}.",
+                                &[("name", &name(&path)), ("trash", trash), ("error", &err)],
+                            ),
+                            true,
+                            None,
+                            cx,
+                        );
+                    }
                 }
                 ws.refresh_recent(cx);
             });

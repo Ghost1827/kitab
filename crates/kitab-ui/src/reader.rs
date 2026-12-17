@@ -3539,22 +3539,22 @@ impl Reader {
                                         },
                                         false,
                                     )
-                                    .on_click(move |_, _, cx| {
-                                        let path = path.clone();
-                                        cx.background_spawn(async move {
-                                            let _ = kitab_os::reveal_in_folder(&path);
-                                        })
-                                        .detach();
-                                    }),
+                                    .on_click(
+                                        move |_, _, cx| {
+                                            let path = path.clone();
+                                            cx.background_spawn(async move {
+                                                let _ = kitab_os::reveal_in_folder(&path);
+                                            })
+                                            .detach();
+                                        },
+                                    ),
                                 )
                             })
                             .child(
-                                action(
-                                    "failed-forget",
-                                    crate::i18n::tr("Remove from Home"),
-                                    false,
-                                )
-                                .on_click(cx.listener(|_, _, _, cx| cx.emit(ReaderEvent::Forget))),
+                                action("failed-forget", crate::i18n::tr("Remove from Home"), false)
+                                    .on_click(
+                                        cx.listener(|_, _, _, cx| cx.emit(ReaderEvent::Forget)),
+                                    ),
                             )
                             .child(
                                 action("failed-close", crate::i18n::tr("Close tab"), false)
@@ -3580,10 +3580,8 @@ impl Reader {
                     placeholder(
                         "lock",
                         crate::i18n::tr("This document is password protected").into(),
-                        crate::i18n::tr(
-                            "Enter the password to open it. Kitab doesn't keep it.",
-                        )
-                        .into(),
+                        crate::i18n::tr("Enter the password to open it. Kitab doesn't keep it.")
+                            .into(),
                     )
                     .child(
                         div()
@@ -4615,7 +4613,9 @@ impl Reader {
             PageNav::Hidden => {
                 self.page_edit.as_ref()?;
                 vec![
-                    div().child(crate::i18n::tr("Go to page")).into_any_element(),
+                    div()
+                        .child(crate::i18n::tr("Go to page"))
+                        .into_any_element(),
                     field,
                     div()
                         .child(crate::i18n::trf(

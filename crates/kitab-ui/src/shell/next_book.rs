@@ -130,10 +130,8 @@ impl Workspace {
                 match next {
                     SeriesNext::Next(next) => {
                         ws.chapter_hunt = None;
-                        let text = crate::i18n::trf(
-                            "Next chapter: {name}",
-                            &[("name", &stem_of(&next))],
-                        );
+                        let text =
+                            crate::i18n::trf("Next chapter: {name}", &[("name", &stem_of(&next))]);
                         ws.open_in_place(&reader, next.clone(), window, cx);
                         if let Some(new) = ws.tabs.iter().find(|t| t.read(cx).path == next) {
                             ws.chapter_hunt = Some(Hunt::opened(new.entity_id()));

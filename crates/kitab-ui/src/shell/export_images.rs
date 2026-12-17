@@ -192,7 +192,10 @@ pub fn page_picture(
         generation: u64::MAX,
     };
     let bmp = engine.render(doc, req)?.ok_or_else(|| {
-        crate::i18n::trf("page {n} could not be drawn", &[("n", &(page + 1).to_string())])
+        crate::i18n::trf(
+            "page {n} could not be drawn",
+            &[("n", &(page + 1).to_string())],
+        )
     })?;
     let encoded = match kind {
         ImageKind::Png => crate::reader::png_rgb_from_bgra(bmp.width, bmp.height, &bmp.bgra),

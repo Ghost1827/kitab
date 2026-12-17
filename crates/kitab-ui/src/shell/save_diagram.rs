@@ -555,9 +555,11 @@ impl Workspace {
                     )
                     .child(
                         dialog_button(st, "save-diagram-ok", crate::i18n::tr("Save…"), true)
-                            .on_click(cx.listener(|ws, _, window, cx| {
-                                ws.confirm_save_diagram(window, cx)
-                            })),
+                            .on_click(
+                                cx.listener(|ws, _, window, cx| {
+                                    ws.confirm_save_diagram(window, cx)
+                                }),
+                            ),
                     ),
             );
         Some(self.modal_layer(

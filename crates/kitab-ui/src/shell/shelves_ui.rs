@@ -306,8 +306,9 @@ impl Workspace {
                 }
                 if added > 0 || say {
                     let text = match added {
-                        0 => crate::i18n::tr("No new documents in your watched folders.")
-                            .to_string(),
+                        0 => {
+                            crate::i18n::tr("No new documents in your watched folders.").to_string()
+                        }
                         1 => crate::i18n::tr("Found 1 new document. It's on Home under All.")
                             .to_string(),
                         n => crate::i18n::trf(
@@ -343,10 +344,7 @@ impl Workspace {
                 .collections
                 .iter()
                 .find(|c| c.id == id)
-                .map_or_else(
-                    || crate::i18n::tr("Collection").into(),
-                    |c| c.name.clone(),
-                ),
+                .map_or_else(|| crate::i18n::tr("Collection").into(), |c| c.name.clone()),
         }
     }
 
@@ -559,10 +557,7 @@ impl Workspace {
                     .child(if missing == 1 {
                         crate::i18n::tr("Remove 1 missing file").to_string()
                     } else {
-                        crate::i18n::trf(
-                            "Remove {n} missing files",
-                            &[("n", &missing.to_string())],
-                        )
+                        crate::i18n::trf("Remove {n} missing files", &[("n", &missing.to_string())])
                     }),
             );
         }

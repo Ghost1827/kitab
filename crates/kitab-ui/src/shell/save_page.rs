@@ -172,9 +172,10 @@ impl Workspace {
         let focused = self.tools.dialog_focus.is_focused(window);
         let bad = page.is_none();
         let note = match (page, kind, size) {
-            (None, ..) => {
-                crate::i18n::trf("Type a page from 1 to {count}.", &[("count", &count.to_string())])
-            }
+            (None, ..) => crate::i18n::trf(
+                "Type a page from 1 to {count}.",
+                &[("count", &count.to_string())],
+            ),
             (Some(_), PageExport::Image, Some(s)) => {
                 let k = dpi as f32 / 72.0;
                 crate::i18n::trf(
@@ -185,10 +186,10 @@ impl Workspace {
                     ],
                 )
             }
-            (Some(_), PageExport::Pdf, _) => crate::i18n::tr(
-                "A one-page PDF. Text stays selectable and links keep working.",
-            )
-            .into(),
+            (Some(_), PageExport::Pdf, _) => {
+                crate::i18n::tr("A one-page PDF. Text stays selectable and links keep working.")
+                    .into()
+            }
             (Some(_), PageExport::Text, _) => {
                 crate::i18n::tr("The page's text in reading order.").into()
             }

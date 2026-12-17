@@ -509,7 +509,10 @@ impl Reader {
                         div()
                             .text_size(px(11.5))
                             .text_color(st.c(|c| c.faint))
-                            .child(crate::i18n::trf("Page {n}", &[("n", &(p.page + 1).to_string())])),
+                            .child(crate::i18n::trf(
+                                "Page {n}",
+                                &[("n", &(p.page + 1).to_string())],
+                            )),
                     )
                     .child(
                         div()
@@ -564,7 +567,10 @@ impl Reader {
             // where the link goes ("Title, p. 42").
             .child({
                 let (copy, tip) = match &p.text {
-                    Some(text) => (text.trim().to_string(), crate::i18n::tr("Copy the reference")),
+                    Some(text) => (
+                        text.trim().to_string(),
+                        crate::i18n::tr("Copy the reference"),
+                    ),
                     None => {
                         let title = self.doc_title().unwrap_or_else(|| self.title().to_string());
                         let page = self.page_label(p.page as usize, st);

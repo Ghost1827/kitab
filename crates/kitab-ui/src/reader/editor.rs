@@ -885,7 +885,9 @@ impl Reader {
             let answer = window.prompt(
                 gpui::PromptLevel::Warning,
                 crate::i18n::tr("Save your changes?"),
-                Some(crate::i18n::tr("Your edits to this file are not saved yet.")),
+                Some(crate::i18n::tr(
+                    "Your edits to this file are not saved yet.",
+                )),
                 &[
                     crate::i18n::tr("Save"),
                     crate::i18n::tr("Don't save"),
@@ -2351,7 +2353,9 @@ impl Reader {
                     .cursor(gpui::CursorStyle::ResizeColumn)
                     .when(held, |d| d.bg(accent.opacity(0.6)))
                     .when(!held, |d| d.hover(|h| h.bg(accent.opacity(0.35))))
-                    .tip(crate::i18n::tr("Drag to resize. Double-click to split evenly"))
+                    .tip(crate::i18n::tr(
+                        "Drag to resize. Double-click to split evenly",
+                    ))
                     .on_mouse_down(
                         MouseButton::Left,
                         cx.listener(|r, e: &MouseDownEvent, _, cx| {

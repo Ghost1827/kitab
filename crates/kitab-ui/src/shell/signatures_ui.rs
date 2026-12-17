@@ -136,10 +136,7 @@ impl Workspace {
                             (Some(w), None) => format!("{w} · {}", c.field),
                             (None, Some(p)) => crate::i18n::trf(
                                 "{field} · page {page}",
-                                &[
-                                    ("field", c.field.as_str()),
-                                    ("page", &(p + 1).to_string()),
-                                ],
+                                &[("field", c.field.as_str()), ("page", &(p + 1).to_string())],
                             ),
                             (None, None) => c.field.clone(),
                         }),

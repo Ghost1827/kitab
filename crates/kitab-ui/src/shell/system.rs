@@ -112,10 +112,7 @@ impl Workspace {
             let _ = this.update(cx, |ws, cx| {
                 ws.shelves.scanning = false;
                 let msg = match added {
-                    0 => crate::i18n::trf(
-                        "Watching {name}: no new documents.",
-                        &[("name", &name)],
-                    ),
+                    0 => crate::i18n::trf("Watching {name}: no new documents.", &[("name", &name)]),
                     1 => crate::i18n::trf(
                         "Watching {name}: 1 new document, on Home under All.",
                         &[("name", &name)],
@@ -545,12 +542,7 @@ impl Workspace {
             let _ = this.update(cx, |ws, cx| {
                 if ok {
                     ws.refresh_recent(cx);
-                    ws.toast(
-                        crate::i18n::tr("Reading history cleared."),
-                        false,
-                        None,
-                        cx,
-                    );
+                    ws.toast(crate::i18n::tr("Reading history cleared."), false, None, cx);
                 } else {
                     ws.toast(
                         crate::i18n::tr("Couldn't clear the history."),
@@ -634,9 +626,7 @@ impl Workspace {
                 let _ = this.update(cx, |ws, cx| {
                     ws.change_style(&|s: &mut Style| s.private = true, cx);
                     ws.toast(
-                        crate::i18n::tr(
-                            "Private reading is on. Nothing you open is remembered.",
-                        ),
+                        crate::i18n::tr("Private reading is on. Nothing you open is remembered."),
                         false,
                         None,
                         cx,

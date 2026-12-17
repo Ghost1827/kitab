@@ -295,10 +295,11 @@ impl Workspace {
         Ok(match s.tool {
             Tool::Arrange => return Err(String::new()),
             Tool::Compress => PageOp::Compress(s.shrink),
-            Tool::Number => PageOp::Number(
-                number(&s.first)
-                    .ok_or_else(|| crate::i18n::tr("Start at a whole number, like 1.").to_string())?,
-            ),
+            Tool::Number => {
+                PageOp::Number(number(&s.first).ok_or_else(|| {
+                    crate::i18n::tr("Start at a whole number, like 1.").to_string()
+                })?)
+            }
             Tool::Watermark => {
                 let t = s.mark.read(cx).text().trim().to_string();
                 if t.is_empty() {
@@ -552,7 +553,7 @@ impl Workspace {
                         "{about} From {title} ({count} pages); the original stays as it is.",
                         &[
                             ("about", s.tool.about()),
-                            ("title", title),
+                            ("title", &title),
                             ("count", &count.to_string()),
                         ],
                     )),
@@ -602,9 +603,9 @@ impl Workspace {
                             Shrink::Balanced => crate::i18n::tr(
                                 "Pictures at most 150 dpi: fine for reading and printing.",
                             ),
-                            Shrink::Smallest => crate::i18n::tr(
-                                "Pictures at most 96 dpi: for sending by email.",
-                            ),
+                            Shrink::Smallest => {
+                                crate::i18n::tr("Pictures at most 96 dpi: for sending by email.")
+                            }
                             Shrink::Lossless => crate::i18n::tr("Pictures unchanged."),
                         }),
                 )

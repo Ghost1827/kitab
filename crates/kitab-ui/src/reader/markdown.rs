@@ -1828,7 +1828,10 @@ fn video_el(d: &Draw, url: &str, title: &str) -> AnyElement {
         .border_1()
         .border_color(st.c(|c| c.line))
         .cursor_pointer()
-        .tip(crate::i18n::trf("Play in your browser: {url}", &[("url", url)]))
+        .tip(crate::i18n::trf(
+            "Play in your browser: {url}",
+            &[("url", url)],
+        ))
         .on_click(move |_, _, cx: &mut App| cx.open_url(&open));
     frame_el.style().aspect_ratio = Some(16.0 / 9.0);
     frame_el

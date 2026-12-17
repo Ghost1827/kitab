@@ -541,10 +541,11 @@ impl Reader {
                 format!("{}…", f.total)
             };
             match f.current_number() {
-                Some(n) => {
-                    crate::i18n::trf("{n} of {total}", &[("n", &n.to_string()), ("total", &total)])
-                        .into()
-                }
+                Some(n) => crate::i18n::trf(
+                    "{n} of {total}",
+                    &[("n", &n.to_string()), ("total", &total)],
+                )
+                .into(),
                 None => total.into(),
             }
         };

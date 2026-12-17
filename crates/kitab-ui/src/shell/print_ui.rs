@@ -681,10 +681,7 @@ impl Workspace {
                     let msg = if n == 1 {
                         crate::i18n::tr("Sent 1 page to the printer.").to_string()
                     } else {
-                        crate::i18n::trf(
-                            "Sent {n} pages to the printer.",
-                            &[("n", &n.to_string())],
-                        )
+                        crate::i18n::trf("Sent {n} pages to the printer.", &[("n", &n.to_string())])
                     };
                     ws.toast(msg, false, None, cx)
                 }
@@ -824,12 +821,12 @@ impl Workspace {
                     .child(if kitab_print::SYSTEM_DIALOG {
                         crate::i18n::trf(
                             "{title} ({count} pages). The printer and copies are chosen next.",
-                            &[("title", title), ("count", &count.to_string())],
+                            &[("title", &title), ("count", &count.to_string())],
                         )
                     } else {
                         crate::i18n::trf(
                             "{title} ({count} pages).",
-                            &[("title", title), ("count", &count.to_string())],
+                            &[("title", &title), ("count", &count.to_string())],
                         )
                     }),
             )

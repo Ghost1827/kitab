@@ -434,7 +434,11 @@ impl Workspace {
                     crate::i18n::tr("This week"),
                     duration_words(s.week_seconds),
                 ))
-                .child(tile("flame", crate::i18n::tr("Streak"), days(s.streak_days)))
+                .child(tile(
+                    "flame",
+                    crate::i18n::tr("Streak"),
+                    days(s.streak_days),
+                ))
                 .child(tile(
                     "trophy",
                     crate::i18n::tr("Longest"),

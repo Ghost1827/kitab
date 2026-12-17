@@ -334,34 +334,30 @@ impl Workspace {
                 .border_color(st.c(|c| c.line))
                 .child(f.clone())
         };
-        let key_row = div()
-            .flex()
-            .items_center()
-            .gap(px(10.0))
-            .child(
-                div()
-                    .flex_1()
-                    .min_w_0()
-                    .truncate()
-                    .text_size(px(12.5))
-                    .text_color(if s.key_file.is_some() {
-                        st.c(|c| c.text)
-                    } else {
-                        st.c(|c| c.faint)
-                    })
-                    .child(
-                        s.key_file
-                            .as_deref()
-                            .map(file_name)
-                            .unwrap_or_else(|| {
-                                crate::i18n::tr("No certificate file chosen").into()
-                            }),
-                    ),
-            )
-            .child(
-                dialog_button(st, "sign-choose", crate::i18n::tr("Choose…"), false)
-                    .on_click(cx.listener(|ws, _, _, cx| ws.choose_sign_key(cx))),
-            );
+        let key_row =
+            div()
+                .flex()
+                .items_center()
+                .gap(px(10.0))
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .truncate()
+                        .text_size(px(12.5))
+                        .text_color(if s.key_file.is_some() {
+                            st.c(|c| c.text)
+                        } else {
+                            st.c(|c| c.faint)
+                        })
+                        .child(s.key_file.as_deref().map(file_name).unwrap_or_else(|| {
+                            crate::i18n::tr("No certificate file chosen").into()
+                        })),
+                )
+                .child(
+                    dialog_button(st, "sign-choose", crate::i18n::tr("Choose…"), false)
+                        .on_click(cx.listener(|ws, _, _, cx| ws.choose_sign_key(cx))),
+                );
         let ready = s.key_file.is_some() && !s.checking;
         let panel = Self::sign_panel(st)
             .child(
@@ -377,7 +373,7 @@ impl Workspace {
                     .text_color(st.c(|c| c.muted))
                     .child(crate::i18n::trf(
                         "Sign {title} with your certificate file (.pfx or .p12). Next you click where the signature goes; Kitab saves a signed copy.",
-                        &[("title", title)],
+                        &[("title", &title)],
                     )),
             )
             .child(key_row)
@@ -474,7 +470,7 @@ impl Workspace {
                 "A new signature on page {page} of {title}, reason: {reason}",
                 &[
                     ("page", &(c.plan.req.page + 1).to_string()),
-                    ("title", title),
+                    ("title", &title),
                     ("reason", r.as_str()),
                 ],
             ),
@@ -482,7 +478,7 @@ impl Workspace {
                 "A new signature on page {page} of {title}",
                 &[
                     ("page", &(c.plan.req.page + 1).to_string()),
-                    ("title", title),
+                    ("title", &title),
                 ],
             ),
         };

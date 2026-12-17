@@ -710,7 +710,7 @@ impl Workspace {
                     .text_color(st.c(|c| c.muted))
                     .child(crate::i18n::trf(
                         "From {title} ({count} pages). Type pages and ranges, like 1-3, 7, 10-.",
-                        &[("title", title), ("count", &count.to_string())],
+                        &[("title", &title), ("count", &count.to_string())],
                     )),
             )
             .child(field)

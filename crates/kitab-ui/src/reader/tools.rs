@@ -239,7 +239,13 @@ impl Reader {
                 v
             }
             Tool::Present if self.can_present() => {
-                vec![b(0, "play", tr("Present  F5"), false, act(Box::new(Present)))]
+                vec![b(
+                    0,
+                    "play",
+                    tr("Present  F5"),
+                    false,
+                    act(Box::new(Present)),
+                )]
             }
             Tool::Password if self.is_pdf() => {
                 vec![b(

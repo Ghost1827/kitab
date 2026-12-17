@@ -288,13 +288,8 @@ impl Workspace {
                 div()
                     .flex()
                     .child(
-                        card_button(
-                            "lookup-retry",
-                            crate::i18n::tr("Try again"),
-                            "refresh",
-                            st,
-                        )
-                        .on_click(cx.listener(|ws, _, window, cx| ws.retry_lookup(window, cx))),
+                        card_button("lookup-retry", crate::i18n::tr("Try again"), "refresh", st)
+                            .on_click(cx.listener(|ws, _, window, cx| ws.retry_lookup(window, cx))),
                     )
                     .into_any_element(),
             ],

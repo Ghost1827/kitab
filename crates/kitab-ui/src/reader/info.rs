@@ -348,7 +348,10 @@ impl Reader {
             }
             if items.reading_time && words > 0 {
                 let mins = words.div_ceil(WORDS_PER_MINUTE);
-                parts.push(crate::i18n::trf("{n} min read", &[("n", &mins.to_string())]));
+                parts.push(crate::i18n::trf(
+                    "{n} min read",
+                    &[("n", &mins.to_string())],
+                ));
             }
         } else {
             if items.pages {

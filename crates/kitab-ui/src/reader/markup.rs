@@ -76,9 +76,9 @@ impl Tool {
             Tool::Line => tr("Line  Shift keeps it at 45°"),
             Tool::Arrow => tr("Arrow  Shift keeps it at 45°"),
             Tool::Rect => tr("Rectangle  Shift for a square"),
-            Tool::Cover => tr(
-                "Cover  a filled box over what you hide (the text under it stays in the file)",
-            ),
+            Tool::Cover => {
+                tr("Cover  a filled box over what you hide (the text under it stays in the file)")
+            }
             Tool::Ellipse => tr("Ellipse  Shift for a circle"),
             Tool::Text => tr("Text  click where it goes"),
             Tool::Note => tr("Note  click to pin one"),
@@ -1380,6 +1380,11 @@ impl Reader {
                 .when(!primary, |d| d.hover(|d| d.bg(st.hover_bg())))
                 .child(label)
         };
+        let hint = crate::i18n::trf(
+            "{title}  ·  Ctrl+Enter to keep, Esc to drop",
+            &[("title", title)],
+        );
+        let hint = crate::shortcuts::for_os(&hint).into_owned();
         Some(
             gpui::deferred(
                 gpui::anchored().position(at).child(crate::motion::enter(
@@ -1400,10 +1405,7 @@ impl Reader {
                             div()
                                 .text_size(px(11.0))
                                 .text_color(st.c(|c| c.muted))
-                                .child(crate::shortcuts::for_os(&crate::i18n::trf(
-                                    "{title}  ·  Ctrl+Enter to keep, Esc to drop",
-                                    &[("title", title)],
-                                ))),
+                                .child(hint),
                         )
                         .child(
                             div()

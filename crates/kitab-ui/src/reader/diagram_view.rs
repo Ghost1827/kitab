@@ -426,17 +426,13 @@ pub(super) fn zoom_group(
     let (out, inn) = (reader.clone(), reader);
     well(st)
         .child(
-            tool(
-                (id, 0usize),
-                "minus",
-                crate::i18n::tr("Zoom out  -"),
-                st,
-            )
-            .on_click(move |_, _, cx| {
-                let _ = out.update(cx, |r, cx| {
-                    r.diagram_zoom(target, 1.0 / ZOOM_STEP, None, cx)
-                });
-            }),
+            tool((id, 0usize), "minus", crate::i18n::tr("Zoom out  -"), st).on_click(
+                move |_, _, cx| {
+                    let _ = out.update(cx, |r, cx| {
+                        r.diagram_zoom(target, 1.0 / ZOOM_STEP, None, cx)
+                    });
+                },
+            ),
         )
         .child(
             div()
@@ -448,15 +444,11 @@ pub(super) fn zoom_group(
                 .child(format!("{}%", (zoom * 100.0).round() as i32)),
         )
         .child(
-            tool(
-                (id, 1usize),
-                "plus",
-                crate::i18n::tr("Zoom in  +"),
-                st,
-            )
-            .on_click(move |_, _, cx| {
-                let _ = inn.update(cx, |r, cx| r.diagram_zoom(target, ZOOM_STEP, None, cx));
-            }),
+            tool((id, 1usize), "plus", crate::i18n::tr("Zoom in  +"), st).on_click(
+                move |_, _, cx| {
+                    let _ = inn.update(cx, |r, cx| r.diagram_zoom(target, ZOOM_STEP, None, cx));
+                },
+            ),
         )
 }
 
@@ -1027,7 +1019,11 @@ impl Reader {
         let kind = match (from_page, &picture) {
             (Some(_), Some((_, w, h))) => crate::i18n::trf(
                 "{w} × {h} pixels · {file}",
-                &[("w", &w.to_string()), ("h", &h.to_string()), ("file", &file)],
+                &[
+                    ("w", &w.to_string()),
+                    ("h", &h.to_string()),
+                    ("file", &file),
+                ],
             ),
             _ => crate::i18n::trf("Mermaid diagram · {file}", &[("file", &file)]),
         };
@@ -1110,7 +1106,9 @@ impl Reader {
             .bottom(px(16.0))
             .text_size(px(11.5))
             .text_color(st.c(|c| c.faint))
-            .child(crate::i18n::tr("Scroll to zoom · drag to move · Esc closes"));
+            .child(crate::i18n::tr(
+                "Scroll to zoom · drag to move · Esc closes",
+            ));
 
         let panel = div()
             .id("diagram-box")

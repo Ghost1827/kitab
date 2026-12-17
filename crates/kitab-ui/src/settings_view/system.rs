@@ -1167,7 +1167,10 @@ pub(super) fn about(ws: &WeakEntity<Workspace>, info: &SystemInfo, st: &Style) -
                 &[
                     ("new", &r.version),
                     ("version", version),
-                    ("cmd", kitab_os::update::package_command().unwrap_or_default()),
+                    (
+                        "cmd",
+                        kitab_os::update::package_command().unwrap_or_default(),
+                    ),
                 ],
             ),
             button(

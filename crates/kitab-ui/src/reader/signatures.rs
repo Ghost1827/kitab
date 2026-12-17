@@ -17,9 +17,10 @@ use kitab_core::{SigStatus, SignatureCheck, overall_status};
 /// A signature's status in a few words, naming what changed after signing.
 pub fn check_words(c: &SignatureCheck, st: &Style) -> (&'static str, Hsla) {
     match (c.status(), c.modification) {
-        (SigStatus::Changed, kitab_core::SigModification::Annotations) => {
-            (crate::i18n::tr("Comments added after signing"), st.c(|c| c.warn))
-        }
+        (SigStatus::Changed, kitab_core::SigModification::Annotations) => (
+            crate::i18n::tr("Comments added after signing"),
+            st.c(|c| c.warn),
+        ),
         (s, _) => status_words(s, st),
     }
 }
@@ -77,11 +78,10 @@ impl Reader {
         let (words, colour) = status_words(status, st);
         let label = if sigs.len() == 1 {
             match (status, sigs[0].signer_name.as_deref()) {
-                (SigStatus::Valid, Some(who)) => crate::i18n::trf("Signed by {who}", &[("who", who)]),
-                _ => crate::i18n::trf(
-                    "Signature: {status}",
-                    &[("status", &words.to_lowercase())],
-                ),
+                (SigStatus::Valid, Some(who)) => {
+                    crate::i18n::trf("Signed by {who}", &[("who", who)])
+                }
+                _ => crate::i18n::trf("Signature: {status}", &[("status", &words.to_lowercase())]),
             }
         } else if status == SigStatus::Valid {
             crate::i18n::trf(

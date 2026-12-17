@@ -645,14 +645,28 @@ impl Workspace {
             .items_center()
             .gap(px(4.0))
             .child(
-                tool("arrange-left", crate::i18n::tr("Turn left"), "rotate-left", some)
-                    .tip(crate::i18n::tr("Turn the picked pages a quarter to the left"))
-                    .on_click(cx.listener(|ws, _, _, cx| ws.arrange_turn(None, 270, cx))),
+                tool(
+                    "arrange-left",
+                    crate::i18n::tr("Turn left"),
+                    "rotate-left",
+                    some,
+                )
+                .tip(crate::i18n::tr(
+                    "Turn the picked pages a quarter to the left",
+                ))
+                .on_click(cx.listener(|ws, _, _, cx| ws.arrange_turn(None, 270, cx))),
             )
             .child(
-                tool("arrange-right", crate::i18n::tr("Turn right"), "rotate", some)
-                    .tip(crate::i18n::tr("Turn the picked pages a quarter to the right"))
-                    .on_click(cx.listener(|ws, _, _, cx| ws.arrange_turn(None, 90, cx))),
+                tool(
+                    "arrange-right",
+                    crate::i18n::tr("Turn right"),
+                    "rotate",
+                    some,
+                )
+                .tip(crate::i18n::tr(
+                    "Turn the picked pages a quarter to the right",
+                ))
+                .on_click(cx.listener(|ws, _, _, cx| ws.arrange_turn(None, 90, cx))),
             )
             .child(
                 tool("arrange-delete", crate::i18n::tr("Delete"), "trash", some)

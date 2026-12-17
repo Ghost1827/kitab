@@ -3118,7 +3118,9 @@ impl Workspace {
                     }
                 })
                 .await;
-            let _ = this.update(cx, |ws, cx| ws.report(written, crate::i18n::tr("Exported"), cx));
+            let _ = this.update(cx, |ws, cx| {
+                ws.report(written, crate::i18n::tr("Exported"), cx)
+            });
         })
         .detach();
     }
@@ -3802,7 +3804,10 @@ impl Workspace {
                             .text_color(st.c(|c| c.faint))
                             .child(crate::i18n::trf(
                                 "{percent} % read",
-                                &[("percent", &((item.progress * 100.0).round() as u32).to_string())],
+                                &[(
+                                    "percent",
+                                    &((item.progress * 100.0).round() as u32).to_string(),
+                                )],
                             )),
                     ),
             )
@@ -3881,7 +3886,10 @@ impl Workspace {
             && let Err(e) = std::fs::create_dir_all(&dir).and_then(|_| std::fs::write(&path, GUIDE))
         {
             self.toast(
-                crate::i18n::trf("Couldn't write the guide: {error}", &[("error", &e.to_string())]),
+                crate::i18n::trf(
+                    "Couldn't write the guide: {error}",
+                    &[("error", &e.to_string())],
+                ),
                 true,
                 None,
                 cx,
@@ -6453,12 +6461,15 @@ impl Workspace {
                 );
             }
             items.push(
-                MenuItem::new(crate::i18n::trf("Find “{text}”", &[("text", &preview)]), {
-                    let reader = reader.clone();
-                    move |window: &mut Window, cx: &mut App| {
-                        reader.update(cx, |r, cx| r.find_selection(window, cx))
-                    }
-                })
+                MenuItem::new(
+                    crate::i18n::trf("Find “{text}”", &[("text", &preview)]),
+                    {
+                        let reader = reader.clone();
+                        move |window: &mut Window, cx: &mut App| {
+                            reader.update(cx, |r, cx| r.find_selection(window, cx))
+                        }
+                    },
+                )
                 .icon("search")
                 .key("Ctrl+F")
                 .pref("find"),
@@ -6476,7 +6487,12 @@ impl Workspace {
             // Text markup from the selection (when markup is on here).
             if reader.read(cx).can_markup(cx) {
                 for (label, kind, icon_name, key) in [
-                    (crate::i18n::tr("Highlight"), "highlight", "highlight", Some("H")),
+                    (
+                        crate::i18n::tr("Highlight"),
+                        "highlight",
+                        "highlight",
+                        Some("H"),
+                    ),
                     (crate::i18n::tr("Underline"), "underline", "minus", None),
                     (crate::i18n::tr("Strike through"), "strike", "line", None),
                 ] {
@@ -6581,7 +6597,10 @@ impl Workspace {
         }
         items.extend([
             MenuItem::new(
-                crate::i18n::trf("Copy text of page {page}", &[("page", &(page + 1).to_string())]),
+                crate::i18n::trf(
+                    "Copy text of page {page}",
+                    &[("page", &(page + 1).to_string())],
+                ),
                 {
                     let reader = reader.clone();
                     move |_, cx: &mut App| reader.update(cx, |r, cx| r.copy_page_text(page, cx))
@@ -6591,7 +6610,10 @@ impl Workspace {
             .disabled(!has_doc)
             .pref("page-text"),
             MenuItem::new(
-                crate::i18n::trf("Copy page {page} as image", &[("page", &(page + 1).to_string())]),
+                crate::i18n::trf(
+                    "Copy page {page} as image",
+                    &[("page", &(page + 1).to_string())],
+                ),
                 {
                     let reader = reader.clone();
                     move |_, cx: &mut App| reader.update(cx, |r, cx| r.copy_page_image(page, cx))
@@ -7471,7 +7493,7 @@ impl Workspace {
             st.code_font.clone()
         };
         let first = if text {
-            crate::i18n::trf("Same as code ({font})", &[("font", st.code_font())])
+            crate::i18n::trf("Same as code ({font})", &[("font", &st.code_font())])
         } else {
             crate::i18n::trf(
                 "System default ({font})",
