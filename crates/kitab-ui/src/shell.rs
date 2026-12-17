@@ -3200,7 +3200,11 @@ impl Workspace {
                     crate::i18n::tr("Bookmarks  Ctrl+D"),
                 ));
                 if signed {
-                    panes.push((SidePane::Signatures, "shield", crate::i18n::tr("Signatures")));
+                    panes.push((
+                        SidePane::Signatures,
+                        "shield",
+                        crate::i18n::tr("Signatures"),
+                    ));
                 }
                 // As the sidebar narrows the title goes first, then the
                 // buttons fold into ⋯ from the right; the pane on show stays.
