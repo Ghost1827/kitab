@@ -2051,7 +2051,11 @@ fn choice_card(
                 .px(px(2.0))
                 .text_size(st.px(|m| m.ui_text))
                 .text_color(st.c(|c| c.text))
-                .child(div().flex_1().child(crate::i18n::tr_any(label.as_ref()).to_string()))
+                .child(
+                    div()
+                        .flex_1()
+                        .child(crate::i18n::tr_any(label.as_ref()).to_string()),
+                )
                 .when(selected, |d| {
                     d.child(
                         svg()
