@@ -47,6 +47,7 @@ type PageLinks = (bool, Rc<Vec<LinkInfo>>);
 pub(super) struct LinkInfo {
     link: Link,
     tip: SharedString,
+    internal_page: bool,
 }
 
 impl Layers {
@@ -285,17 +286,26 @@ impl Reader {
                                 c, link.rect,
                             ))
                         });
+                        let internal_page =
+                            matches!(&link.target, LinkTarget::Page { .. }) && !note;
                         let tip: SharedString = match &link.target {
-                            LinkTarget::Page { .. } if note => "Show the note".into(),
-                            LinkTarget::Page { page, .. } => {
-                                format!("Go to page {}", page + 1).into()
+                            LinkTarget::Page { .. } if note => {
+                                crate::i18n::tr("Show the note").into()
                             }
+                            LinkTarget::Page { page, .. } => crate::i18n::trf(
+                                "Go to page {page}",
+                                &[("page", &(page + 1).to_string())],
+                            )
+                            .into(),
                             LinkTarget::Uri(u) if safe_uri(u) => u.clone().into(),
-                            LinkTarget::Uri(_) => "Kitab doesn't open this kind of link".into(),
+                            LinkTarget::Uri(_) => {
+                                crate::i18n::tr("Kitab doesn't open this kind of link").into()
+                            }
                         };
                         LinkInfo {
                             link: link.clone(),
                             tip,
+                            internal_page,
                         }
                     })
                     .collect(),
@@ -308,15 +318,16 @@ impl Reader {
         });
         info.iter()
             .enumerate()
-            .map(|(i, LinkInfo { link, tip })| {
+            .map(|(i, LinkInfo { link, tip, internal_page })| {
                 let r = rect_to_view(link.rect, size, self.rotation, ppt);
                 let link = link.clone();
                 // A link within the document says how to preview it.
                 let previews = st.link_preview && matches!(link.target, LinkTarget::Page { .. });
-                let tip = if previews && tip.starts_with("Go to page") {
-                    SharedString::from(format!(
-                        "{tip} · Hold {} to preview",
-                        crate::shortcuts::for_os("Ctrl+").trim_end_matches('+')
+                let tip = if previews && *internal_page {
+                    let key = crate::shortcuts::for_os("Ctrl+");
+                    SharedString::from(crate::i18n::trf(
+                        "{tip} · Hold {key} to preview",
+                        &[("tip", tip.as_ref()), ("key", key.trim_end_matches('+'))],
                     ))
                 } else {
                     tip.clone()

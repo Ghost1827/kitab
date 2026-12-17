@@ -23,16 +23,19 @@ thread_local! {
 /// "PDF, books and comics": the file types in `kinds`, for a row's note.
 fn kinds_text(kinds: u8) -> String {
     if kinds == crate::menu_prefs::ALL {
-        return "Every file".into();
+        return crate::i18n::tr("Every file").into();
     }
     let names: Vec<&str> = KINDS
         .iter()
         .filter(|(_, bit)| kinds & bit != 0)
-        .map(|(name, _)| *name)
+        .map(|(name, _)| crate::i18n::tr_any(name))
         .collect();
     match names.as_slice() {
-        [one] => format!("{one} only"),
-        [rest @ .., last] => format!("{} and {last}", rest.join(", ")),
+        [one] => crate::i18n::trf("{kind} only", &[("kind", one)]),
+        [rest @ .., last] => crate::i18n::trf(
+            "{list} and {last}",
+            &[("list", &rest.join(crate::i18n::tr(", "))), ("last", last)],
+        ),
         [] => String::new(),
     }
 }
@@ -53,7 +56,7 @@ pub(super) fn section(ws: &WeakEntity<Workspace>, st: &Style) -> AnyElement {
     };
     let pick = notify(ws);
     let filter = segmented(
-        std::iter::once(("All", 0u8))
+        std::iter::once((crate::i18n::tr("All"), 0u8))
             .chain(KINDS.iter().copied())
             .map(|(name, bit)| (SharedString::from(name), only == bit, pick(bit)))
             .collect(),
