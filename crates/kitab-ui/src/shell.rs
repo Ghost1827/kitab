@@ -342,12 +342,12 @@ pub enum SidePane {
 impl SidePane {
     fn label(self) -> &'static str {
         match self {
-            SidePane::Contents => "Contents",
-            SidePane::Pages => "Pages",
-            SidePane::Marks => "Marks",
-            SidePane::Bookmarks => "Bookmarks",
-            SidePane::Signatures => "Signatures",
-            SidePane::Chapters => "Chapters",
+            SidePane::Contents => crate::i18n::tr("Contents"),
+            SidePane::Pages => crate::i18n::tr("Pages"),
+            SidePane::Marks => crate::i18n::tr("Marks"),
+            SidePane::Bookmarks => crate::i18n::tr("Bookmarks"),
+            SidePane::Signatures => crate::i18n::tr("Signatures"),
+            SidePane::Chapters => crate::i18n::tr("Chapters"),
         }
     }
 }
@@ -2393,9 +2393,9 @@ impl Workspace {
                         .text_size(st.px(|m| m.ui_text))
                         .text_color(st.c(|c| c.faint))
                         .child(if query.is_empty() {
-                            "This document has no contents list."
+                            crate::i18n::tr("This document has no contents list.")
                         } else {
-                            "No headings match."
+                            crate::i18n::tr("No headings match.")
                         }),
                 )
                 .into_any_element();
@@ -2686,7 +2686,9 @@ impl Workspace {
                     .py(px(6.0))
                     .text_size(st.px(|m| m.ui_text))
                     .text_color(st.c(|c| c.faint))
-                    .child("No marks yet. Select text and press H, or draw with Ctrl+Shift+D."),
+                    .child(crate::i18n::tr(
+                        "No marks yet. Select text and press H, or draw with Ctrl+Shift+D.",
+                    )),
             );
         }
         for (ix, row) in rows.into_iter().enumerate() {
@@ -2963,14 +2965,14 @@ impl Workspace {
                     .py(px(6.0))
                     .text_size(st.px(|m| m.ui_text))
                     .text_color(st.c(|c| c.faint))
-                    .child("No bookmarks match."),
+                    .child(crate::i18n::tr("No bookmarks match.")),
             );
         }
         if all.is_empty() {
             let hint = if can {
-                "No bookmarks. Press Ctrl+D on a page to add one."
+                crate::i18n::tr("No bookmarks. Press Ctrl+D on a page to add one.")
             } else {
-                "Books that re-flow don't take bookmarks yet."
+                crate::i18n::tr("Books that re-flow don't take bookmarks yet.")
             };
             col = col.child(
                 div()
@@ -3183,14 +3185,22 @@ impl Workspace {
                 // Every pane this document has, in the header's order.
                 let mut panes: Vec<(SidePane, &'static str, &'static str)> = Vec::new();
                 if chapters {
-                    panes.push((SidePane::Chapters, "book", "Chapters"));
+                    panes.push((SidePane::Chapters, "book", crate::i18n::tr("Chapters")));
                 }
-                panes.push((SidePane::Contents, "outline", "Contents"));
-                panes.push((SidePane::Marks, "highlight", "Marks and annotations"));
-                panes.push((SidePane::Pages, "pages", "Page thumbnails"));
-                panes.push((SidePane::Bookmarks, "bookmark", "Bookmarks  Ctrl+D"));
+                panes.push((SidePane::Contents, "outline", crate::i18n::tr("Contents")));
+                panes.push((
+                    SidePane::Marks,
+                    "highlight",
+                    crate::i18n::tr("Marks and annotations"),
+                ));
+                panes.push((SidePane::Pages, "pages", crate::i18n::tr("Page thumbnails")));
+                panes.push((
+                    SidePane::Bookmarks,
+                    "bookmark",
+                    crate::i18n::tr("Bookmarks  Ctrl+D"),
+                ));
                 if signed {
-                    panes.push((SidePane::Signatures, "shield", "Signatures"));
+                    panes.push((SidePane::Signatures, "shield", crate::i18n::tr("Signatures")));
                 }
                 // As the sidebar narrows the title goes first, then the
                 // buttons fold into ⋯ from the right; the pane on show stays.
@@ -5865,11 +5875,19 @@ impl Workspace {
                     .bg(st.c(|c| c.hover))
                     .shadow(st.well());
                 for (ix, (d, label, glyph)) in [
-                    (kitab_theme::Density::Dense, "Dense", "density-dense"),
-                    (kitab_theme::Density::Compact, "Compact", "density-compact"),
+                    (
+                        kitab_theme::Density::Dense,
+                        crate::i18n::tr("Dense"),
+                        "density-dense",
+                    ),
+                    (
+                        kitab_theme::Density::Compact,
+                        crate::i18n::tr("Compact"),
+                        "density-compact",
+                    ),
                     (
                         kitab_theme::Density::Standard,
-                        "Standard",
+                        crate::i18n::tr("Standard"),
                         "density-standard",
                     ),
                 ]
@@ -5993,9 +6011,9 @@ impl Workspace {
                 let reading = reader.as_ref().and_then(|r| r.read(cx).reading_aloud());
                 MenuItem::new(
                     match reading {
-                        None => "Read aloud",
-                        Some(false) => "Pause reading",
-                        Some(true) => "Carry on reading",
+                        None => crate::i18n::tr("Read aloud"),
+                        Some(false) => crate::i18n::tr("Pause reading"),
+                        Some(true) => crate::i18n::tr("Carry on reading"),
                     },
                     move |_, cx: &mut App| {
                         if let Some(r) = &reader {

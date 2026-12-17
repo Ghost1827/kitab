@@ -59,6 +59,12 @@ def texts() -> list[str]:
         src = src.split("#[cfg(test)]\nmod tests")[0]
         for m in re.finditer(r"\btrf?\(\s*" + lit, src):
             add(m.group(1))
+        for m in re.finditer(r"MenuItem::new\(\s*" + lit, src):
+            if m.group(1):
+                add(m.group(1))
+        for m in re.finditer(r"MenuItem::Heading\(\s*" + lit + r"\.into\(\)\s*\)", src):
+            if m.group(1):
+                add(m.group(1))
     menu = (UI / "shell" / "menu_bar.rs").read_text(encoding="utf-8")
     menu = menu[menu.index("const MENUS") :]
     menu = menu[: menu.index("\n];")]
